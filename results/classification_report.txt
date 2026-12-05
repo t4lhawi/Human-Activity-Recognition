@@ -1,0 +1,12 @@
+                    precision    recall  f1-score   support
+
+WALKING                  0.xx      0.xx      0.xx       xxx
+WALKING_UPSTAIRS         0.xx      0.xx      0.xx       xxx
+WALKING_DOWNSTAIRS       0.xx      0.xx      0.xx       xxx
+SITTING                  0.xx      0.xx      0.xx       xxx
+STANDING                 0.xx      0.xx      0.xx       xxx
+LAYING                   0.xx      0.xx      0.xx       xxx
+
+accuracy                                     0.xx      xxxx
+macro avg                0.xx      0.xx      0.xx      xxxx
+weighted avg             0.xx      0.xx      0.xx      xxxx
