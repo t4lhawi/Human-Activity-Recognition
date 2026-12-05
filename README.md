@@ -60,9 +60,7 @@ The dataset is already divided into training and testing sets. We will preserve 
 ```text
 Human-Activity-Recognition/
 │
-├── data/
-│   └── raw/
-│       └── Dataset/
+├── dataset/
 │
 ├── notebooks/
 │
