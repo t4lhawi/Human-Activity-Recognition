@@ -1,1 +1,43 @@
-dataset/
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+build/
+dist/
+
+# ---------- Virtual environments ----------
+venv/
+.venv/
+env/
+ENV/
+
+# ---------- Jupyter ----------
+.ipynb_checkpoints/
+
+# ---------- Data ----------
+dataset/*
+!dataset/train/
+!dataset/test/
+dataset/train/*
+dataset/test/*
+!dataset/train/.gitkeep
+!dataset/test/.gitkeep
+
+# ---------- Trained models ----------
+models/*.pkl
+models/*.joblib
+*.h5
+
+# ---------- IDE / editor ----------
+.vscode/
+.idea/
+*.swp
+
+# ---------- OS files ----------
+.DS_Store
+Thumbs.db
+
+# ---------- Logs & temp ----------
+*.log
+*.tmp
