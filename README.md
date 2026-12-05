@@ -62,11 +62,36 @@ The dataset is already divided into training and testing sets. This predefined s
 ```text
 Human-Activity-Recognition/
 ├── dataset/
+│   ├── train/
+│   └── test/
 ├── notebooks/
-├── figures/
+│   ├── 01_data_exploration.ipynb
+│   ├── 02_data_preprocessing.ipynb
+│   ├── 03_knn_model_training.ipynb
+│   └── 04_model_evaluation.ipynb
+├── models/
+│   └── knn_model.pkl
+├── results/
+│   ├── confusion_matrix.png
+│   └── classification_report.txt
+├── src/
+│   ├── preprocessing.py
+│   ├── train.py
+│   └── evaluate.py
 ├── README.md
-└── requirements.txt
+├── requirements.txt
+└── .gitignore
 ```
+
+| Folder / File | Description |
+|---|---|
+| `dataset/` | UCI HAR data, with the predefined `train/` and `test/` split preserved |
+| `notebooks/` | Numbered notebooks covering exploration, preprocessing, KNN training, and evaluation |
+| `models/` | Trained KNN model (and scaler) saved to disk |
+| `results/` | Evaluation outputs: confusion matrix and classification report |
+| `src/` | Reusable scripts for preprocessing, training, and evaluation |
+| `requirements.txt` | Python dependencies |
+| `.gitignore` | Files and folders excluded from version control |
 
 ## Methodology
 
