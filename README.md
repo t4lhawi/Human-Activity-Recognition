@@ -1,41 +1,41 @@
 # Human Activity Recognition using Machine Learning (KNN)
 
-A Machine Learning project focused on recognizing human physical activities using smartphone inertial sensor data and the **K-Nearest Neighbors (KNN)** classification algorithm.
+A machine learning project that recognizes human physical activities from smartphone inertial sensor data, using the **K-Nearest Neighbors (KNN)** classification algorithm.
 
 ## Project Overview
 
-Human Activity Recognition (HAR) is the process of identifying physical activities performed by individuals using data collected from sensors.
+Human Activity Recognition (HAR) is the task of identifying the physical activities performed by individuals from data collected by sensors.
 
-In this project, we use accelerometer and gyroscope data from the **UCI Human Activity Recognition Using Smartphones Dataset** to develop a supervised Machine Learning model capable of classifying six different human activities.
-
-The main objective is to understand and implement the KNN algorithm, explore the dataset, preprocess sensor features, and evaluate the model's classification performance.
+This project uses accelerometer and gyroscope data from the **UCI Human Activity Recognition Using Smartphones** dataset to build a supervised model that classifies six human activities. The main goal is to understand and implement the KNN algorithm, explore the dataset, preprocess the sensor features, and evaluate the classification performance of the model.
 
 ## Objectives
 
-- Understand the fundamentals of supervised Machine Learning.
+- Understand the fundamentals of supervised machine learning.
 - Explore and analyze the UCI HAR dataset.
-- Perform data preprocessing and feature scaling.
+- Preprocess the data and apply feature scaling.
 - Implement a K-Nearest Neighbors (KNN) classifier.
-- Optimize model hyperparameters, particularly the number of neighbors (`K`).
-- Evaluate model performance using appropriate classification metrics.
+- Optimize hyperparameters, in particular the number of neighbors (`K`).
+- Evaluate the model with appropriate classification metrics.
 - Interpret and discuss the experimental results.
 
 ## Dataset
 
 **UCI Human Activity Recognition Using Smartphones**
+Source: [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones)
 
-- Source: [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones)
-- Participants: 30 volunteers.
-- Sensors: Smartphone accelerometer and gyroscope.
-- Sampling frequency: 50 Hz.
-- Total observations: 10,299.
-- Number of features: 561.
-- Number of activity classes: 6.
+| Property | Value |
+|---|---|
+| Participants | 30 volunteers |
+| Sensors | Smartphone accelerometer and gyroscope |
+| Sampling frequency | 50 Hz |
+| Total observations | 10,299 |
+| Number of features | 561 |
+| Number of activity classes | 6 |
 
 ### Activity Classes
 
 | Label | Activity |
-|---|---|
+|:---:|---|
 | 1 | WALKING |
 | 2 | WALKING_UPSTAIRS |
 | 3 | WALKING_DOWNSTAIRS |
@@ -43,73 +43,64 @@ The main objective is to understand and implement the KNN algorithm, explore the
 | 5 | STANDING |
 | 6 | LAYING |
 
-The dataset is already divided into training and testing sets. We will preserve this predefined split during model development and evaluation.
+The dataset is already divided into training and testing sets. This predefined split is preserved throughout model development and evaluation.
 
-## Technologies & Libraries
+## Technologies and Libraries
 
-- **Python** – Main programming language.
-- **Jupyter Notebook** – Experimentation and analysis environment.
-- **NumPy** – Numerical computing.
-- **Pandas** – Data manipulation and analysis.
-- **Matplotlib** – Data visualization.
-- **Seaborn** – Statistical visualization.
-- **Scikit-learn** – Machine Learning implementation and evaluation.
+| Tool | Purpose |
+|---|---|
+| **Python** | Main programming language |
+| **Jupyter Notebook** | Experimentation and analysis environment |
+| **NumPy** | Numerical computing |
+| **Pandas** | Data manipulation and analysis |
+| **Matplotlib** | Data visualization |
+| **Seaborn** | Statistical visualization |
+| **Scikit-learn** | Machine learning implementation and evaluation |
 
 ## Project Structure
 
 ```text
 Human-Activity-Recognition/
-│
 ├── dataset/
-│
 ├── notebooks/
-│
 ├── figures/
-│
 ├── README.md
-│
 └── requirements.txt
 ```
 
 ## Methodology
 
-The project follows these main steps:
-
-1. **Dataset Understanding:** Explore the dataset structure, features, labels, and activity classes.
-2. **Exploratory Data Analysis:** Analyze feature distributions and activity frequencies.
-3. **Data Preprocessing:** Load the predefined training and testing sets and prepare the features.
-4. **Feature Scaling:** Apply standardization to ensure that features contribute appropriately to distance calculations.
-5. **Model Development:** Implement the K-Nearest Neighbors classification algorithm.
-6. **Hyperparameter Optimization:** Investigate the impact of different values of `K` on model performance.
-7. **Model Evaluation:** Assess the classifier using accuracy, precision, recall, F1-score, and a confusion matrix.
-8. **Results and Discussion:** Interpret the findings and identify potential improvements.
+1. **Dataset understanding:** explore the structure of the dataset, its features, labels, and activity classes.
+2. **Exploratory data analysis:** analyze feature distributions and activity frequencies.
+3. **Data preprocessing:** load the predefined training and testing sets and prepare the features.
+4. **Feature scaling:** standardize the features so that each one contributes appropriately to distance calculations.
+5. **Model development:** implement the K-Nearest Neighbors classifier.
+6. **Hyperparameter optimization:** study the impact of different values of `K` on model performance.
+7. **Model evaluation:** assess the classifier using accuracy, precision, recall, F1-score, and a confusion matrix.
+8. **Results and discussion:** interpret the findings and identify potential improvements.
 
 ## Expected Outcome
 
-The project aims to develop and evaluate a KNN-based classifier capable of recognizing six human physical activities from smartphone sensor features.
-
-The final results will be documented after completing the experiments.
+The project aims to develop and evaluate a KNN-based classifier that recognizes six human physical activities from smartphone sensor features. The final results will be documented once the experiments are complete.
 
 ## Academic Information
 
-- **Institution:** École Nationale des Sciences Appliquées d'Oujda (ENSAO)
-- **University:** Université Mohammed Premier
-- **Program:** Génie des Systèmes Embarqués, Informatique et Réseaux (GSEIR)
-- **Supervisor:** M. Mohamed Emharref
-- **Project Contributors:**
-  - Mohamed Talhaoui
-  - Mohamed Hrir
+| | |
+|---|---|
+| **Institution** | École Nationale des Sciences Appliquées d'Oujda (ENSAO) |
+| **University** | Université Mohammed Premier |
+| **Program** | Génie des Systèmes Embarqués, Informatique et Réseaux (GSEIR) |
+| **Supervisor** | M. Mohamed Emharref |
+| **Contributors** | Mohamed Talhaoui, Mohamed Hrir |
 
 ## References
 
-Reyes-Ortiz, J., Anguita, D., Ghio, A., Oneto, L., & Parra, X. (2013). *Human Activity Recognition Using Smartphones*. UCI Machine Learning Repository.
-
-https://doi.org/10.24432/C54S4K
+Reyes-Ortiz, J., Anguita, D., Ghio, A., Oneto, L., & Parra, X. (2013). *Human Activity Recognition Using Smartphones*. UCI Machine Learning Repository. https://doi.org/10.24432/C54S4K
 
 ## License
 
-The dataset is distributed under the **CC BY 4.0** license. Please refer to the original UCI repository for dataset licensing and attribution details.
+The dataset is distributed under the **CC BY 4.0** license. Refer to the original UCI repository for licensing and attribution details.
 
 ---
 
-*This repository is an academic Machine Learning project developed at ENSAO.*
+*This repository is an academic machine learning project developed at ENSAO.*
