@@ -1,12 +1,15 @@
+Évaluation du modèle KNN — ensemble de test
+Accuracy globale : 0.9053
+
                     precision    recall  f1-score   support
 
-WALKING                  0.xx      0.xx      0.xx       xxx
-WALKING_UPSTAIRS         0.xx      0.xx      0.xx       xxx
-WALKING_DOWNSTAIRS       0.xx      0.xx      0.xx       xxx
-SITTING                  0.xx      0.xx      0.xx       xxx
-STANDING                 0.xx      0.xx      0.xx       xxx
-LAYING                   0.xx      0.xx      0.xx       xxx
+           WALKING      0.846     0.994     0.914       496
+  WALKING_UPSTAIRS      0.873     0.917     0.894       471
+WALKING_DOWNSTAIRS      0.990     0.733     0.843       420
+           SITTING      0.953     0.788     0.863       491
+          STANDING      0.834     0.976     0.899       532
+            LAYING      0.998     0.985     0.992       537
 
-accuracy                                     0.xx      xxxx
-macro avg                0.xx      0.xx      0.xx      xxxx
-weighted avg             0.xx      0.xx      0.xx      xxxx
+          accuracy                          0.905      2947
+         macro avg      0.916     0.899     0.901      2947
+      weighted avg      0.914     0.905     0.904      2947
