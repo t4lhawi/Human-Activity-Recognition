@@ -93,22 +93,29 @@ Human-Activity-Recognition/
 ├── dataset/
 │   ├── train/
 │   └── test/
+|
 ├── notebooks/
 │   ├── 01_data_exploration.ipynb
 │   ├── 02_data_preprocessing.ipynb
 │   ├── 03_knn_model_training.ipynb
 │   └── 04_model_evaluation.ipynb
+|
 ├── models/
 │   └── knn_model.pkl
+|
 ├── results/
 │   ├── confusion_matrix.png
 │   └── classification_report.txt
+|
 ├── src/
 │   ├── preprocessing.py
 │   ├── train.py
 │   └── evaluate.py
+|
 ├── .gitignore
+|
 ├── README.md
+|
 └── requirements.txt
 ```
 
