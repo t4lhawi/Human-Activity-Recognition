@@ -3,7 +3,7 @@
 Évalue un premier modèle (k = 5) par validation croisée par volontaire
 (GroupKFold), compare plusieurs valeurs de k, puis optimise les
 hyperparamètres avec GridSearchCV. Le meilleur pipeline (StandardScaler +
-KNN) est sauvegardé dans models/best_knn_model.joblib.
+KNN) est sauvegardé dans models/knn_model.joblib.
 
 Le pipeline contient son propre StandardScaler : il s'entraîne donc sur les
 données BRUTES (X_train.txt), pas sur les données déjà standardisées.
@@ -97,7 +97,7 @@ def main():
     print(top.to_string(index=False))
 
     MODELS_PATH.mkdir(parents=True, exist_ok=True)
-    model_file = MODELS_PATH / "best_knn_model.joblib"
+    model_file = MODELS_PATH / "knn_model.joblib"
     joblib.dump(search.best_estimator_, model_file)
     print(f"\nModèle sauvegardé dans {model_file}")
 

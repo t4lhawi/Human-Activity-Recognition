@@ -1,6 +1,6 @@
 """Évaluation du modèle KNN sur l'ensemble de test.
 
-Charge models/best_knn_model.joblib (pipeline StandardScaler + KNN), prédit
+Charge models/knn_model.joblib (pipeline StandardScaler + KNN), prédit
 sur les données de test BRUTES, puis calcule l'accuracy, le rapport de
 classification, la matrice de confusion, les erreurs les plus fréquentes et
 l'accuracy par participant. Les résultats sont sauvegardés dans results/.
@@ -90,7 +90,7 @@ def main():
 
     # Le pipeline contient déjà le scaler : on lui donne X_test brut.
     X_test, y_test, subject_test = load_split("test")
-    model = joblib.load(MODELS_PATH / "best_knn_model.joblib")
+    model = joblib.load(MODELS_PATH / "knn_model.joblib")
     print("Modèle chargé :", model)
     print("Dimensions de X_test :", X_test.shape)
 
