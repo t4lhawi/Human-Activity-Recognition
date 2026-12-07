@@ -14,7 +14,7 @@
 ---
 
 <div align="center">
-  <img src="https://github.com/user-attachments/assets/3c0f02fb-721e-4f9e-a7e8-a2a9dfb6609b"
+  <img src="https://github.com/user-attachments/assets/20808db8-1705-4715-9668-7f7cd2ef1ef2"
        width="1000" alt="Human Activity Recognition with KNN" />
 </div>
 
