@@ -13,21 +13,29 @@
 
 ---
 
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/3c0f02fb-721e-4f9e-a7e8-a2a9dfb6609b"
+       width="1000" alt="Human Activity Recognition with KNN" />
+</div>
+
+---
+
 ## Table of Contents
 
-- [Overview](#overview)
-- [Objectives](#objectives)
-- [Dataset](#dataset)
-- [Methodology](#methodology)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [Usage](#usage)
-- [Results](#results)
-- [Technologies](#technologies)
-- [Academic Context](#academic-context)
-- [Authors](#authors)
-- [References](#references)
-- [License](#license)
+- **[Overview](#overview)**
+- **[Objectives](#objectives)**
+- **[Dataset](#dataset)**
+- **[Methodology](#methodology)**
+- **[Project Structure](#project-structure)**
+- **[Getting Started](#getting-started)**
+- **[Usage](#usage)**
+- **[Results](#results)**
+- **[Technologies](#technologies)**
+- **[Academic Context](#academic-context)**
+- **[Authors](#authors)**
+- **[References](#references)**
+- **[License](#license)**
+
 
 ---
 
