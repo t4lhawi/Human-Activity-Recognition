@@ -94,6 +94,22 @@ This project builds a supervised classifier that recognizes six everyday activit
 | 7 | Model evaluation | Assess the model with accuracy, precision, recall, F1-score, and a confusion matrix. |
 | 8 | Discussion | Interpret findings and identify potential improvements. |
 
+## Visualisation du KNN
+
+Le KNN classe un nouvel échantillon en cherchant ses `K` plus proches voisins dans l’ensemble d’entraînement, puis en retenant l’étiquette majoritaire. L’animation ci-dessous montre les voisins d’un échantillon de test lorsque `K` augmente (projection ACP, uniquement pour l’affichage).
+
+<div align="center">
+  <img src="assets/knn_visualization.gif" width="700" alt="Visualisation de l'algorithme KNN" />
+</div>
+
+```mermaid
+flowchart LR
+    A[Nouvel échantillon] --> B[Calcul des distances à tous les échantillons d'entraînement]
+    B --> C[Sélection des K plus proches voisins]
+    C --> D[Vote majoritaire sur leurs étiquettes]
+    D --> E[Activité prédite]
+```
+
 ## Project Structure
 
 ```text
