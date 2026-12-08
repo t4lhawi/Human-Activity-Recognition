@@ -117,7 +117,7 @@ Human-Activity-Recognition/
 │   └── 04_model_evaluation.ipynb
 |
 ├── models/
-│   └── knn_model.pkl
+│   └── knn_model.joblib
 |
 ├── results/
 │   ├── confusion_matrix.png
