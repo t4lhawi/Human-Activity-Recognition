@@ -102,14 +102,6 @@ Le KNN classe un nouvel échantillon en cherchant ses `K` plus proches voisins d
   <img src="assets/knn_visualization.gif" width="700" alt="Visualisation de l'algorithme KNN" />
 </div>
 
-```mermaid
-flowchart LR
-    A[Nouvel échantillon] --> B[Calcul des distances à tous les échantillons d'entraînement]
-    B --> C[Sélection des K plus proches voisins]
-    C --> D[Vote majoritaire sur leurs étiquettes]
-    D --> E[Activité prédite]
-```
-
 ## Project Structure
 
 ```text
