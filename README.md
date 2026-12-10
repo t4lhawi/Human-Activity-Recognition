@@ -70,14 +70,14 @@ This project builds a supervised classifier that recognizes six everyday activit
 
 ### Activity Classes
 
-| Label | Activité | Activité (français) | Nature |
+| Label | Activity | Activity (French) | Nature |
 |:---:|---|---|---|
-| 1 | Walking | Marche | Dynamique |
-| 2 | Walking upstairs | Montée d'escaliers | Dynamique |
-| 3 | Walking downstairs | Descente d'escaliers | Dynamique |
-| 4 | Sitting | Assis | Statique |
-| 5 | Standing | Debout | Statique |
-| 6 | Laying | Allongé | Statique |
+| 1 | Walking | Marche | Dynamic |
+| 2 | Walking upstairs | Montée d'escaliers | Dynamic |
+| 3 | Walking downstairs | Descente d'escaliers | Dynamic |
+| 4 | Sitting | Assis | Static |
+| 5 | Standing | Debout | Static |
+| 6 | Laying | Allongé | Static |
 
 > **Note:** The dataset ships with a predefined train/test split. This split is preserved throughout development and evaluation to ensure results are comparable with published work.
 
