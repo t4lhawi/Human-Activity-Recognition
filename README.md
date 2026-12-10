@@ -117,9 +117,11 @@ Human-Activity-Recognition/
 │   └── 04_model_evaluation.ipynb
 |
 ├── models/
-│   └── knn_model.pkl
+│   ├── knn_model.joblib
+│   └── scaler.pkl
 |
 ├── results/
+│   ├── accuracy_per_subject.png
 │   ├── confusion_matrix.png
 │   └── classification_report.txt
 |
