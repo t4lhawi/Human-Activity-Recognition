@@ -7,6 +7,7 @@
 ![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
 ![Scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)
 ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)
+![Test accuracy](https://img.shields.io/badge/Test%20accuracy-90.5%25-2ea44f)
 ![Dataset License](https://img.shields.io/badge/Dataset-CC%20BY%204.0-lightgrey)
 
 </div>
@@ -22,20 +23,23 @@
 
 ## Table of Contents
 
-- **[Overview](#overview)**
-- **[Objectives](#objectives)**
-- **[Dataset](#dataset)**
-- **[Methodology](#methodology)**
-- **[Project Structure](#project-structure)**
-- **[Getting Started](#getting-started)**
-- **[Usage](#usage)**
-- **[Results](#results)**
-- **[Technologies](#technologies)**
-- **[Academic Context](#academic-context)**
-- **[Authors](#authors)**
-- **[References](#references)**
-- **[License](#license)**
-
+- [Overview](#overview)
+- [Key Results](#key-results)
+- [Objectives](#objectives)
+- [Dataset](#dataset)
+- [Methodology](#methodology)
+- [KNN Visualization](#knn-visualization)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Usage](#usage)
+- [Results](#results)
+- [Limitations and Future Work](#limitations-and-future-work)
+- [Documentation](#documentation)
+- [Technologies](#technologies)
+- [Academic Context](#academic-context)
+- [Authors](#authors)
+- [References](#references)
+- [License](#license)
 
 ---
 
@@ -44,6 +48,17 @@
 Human Activity Recognition (HAR) is the task of identifying the physical activity a person is performing from data captured by wearable or mobile sensors. It underpins applications in healthcare monitoring, fitness tracking, and context-aware computing.
 
 This project builds a supervised classifier that recognizes six everyday activities from accelerometer and gyroscope signals recorded by a smartphone. It uses the **K-Nearest Neighbors (KNN)** algorithm and the **UCI Human Activity Recognition Using Smartphones** dataset, covering the full workflow: data exploration, preprocessing, feature scaling, hyperparameter tuning, and evaluation.
+
+## Key Results
+
+| Metric (test set, 2,947 samples) | Value |
+|---|:---:|
+| Accuracy | **90.5 %** |
+| Macro F1-score | 0.901 |
+| Best-recognized activity | Laying (F1 = 0.992) |
+| Hardest activity | Walking downstairs (recall = 0.733) |
+
+The model recognizes postures and flat walking very well. Most errors occur between **sitting and standing** and between the **three walking activities**. See [Results](#results) for the full breakdown.
 
 ## Objectives
 
@@ -61,11 +76,12 @@ This project builds a supervised classifier that recognizes six everyday activit
 
 | Property | Value |
 |---|---|
-| Participants | 30 volunteers |
-| Sensors | Smartphone accelerometer and gyroscope |
+| Participants | 30 volunteers (smartphone worn at the waist) |
+| Sensors | Accelerometer and gyroscope |
 | Sampling frequency | 50 Hz |
-| Total observations | 10,299 |
-| Features | 561 |
+| Signal windows | 2.56 s (128 readings), 50 % overlap |
+| Features | 561 (pre-extracted time- and frequency-domain statistics) |
+| Observations | 10,299 (7,352 train / 2,947 test) |
 | Activity classes | 6 |
 
 ### Activity Classes
@@ -79,7 +95,7 @@ This project builds a supervised classifier that recognizes six everyday activit
 | 5 | Standing | Debout | Static |
 | 6 | Laying | Allongé | Static |
 
-> **Note:** The dataset ships with a predefined train/test split. This split is preserved throughout development and evaluation to ensure results are comparable with published work.
+> **Note:** The dataset ships with a predefined train/test split, made **by volunteer**: test participants never appear in the training set. This split is preserved throughout development and evaluation, so results are comparable with published work and measure generalization to *new people*. More details in [`docs/DATASET.md`](docs/DATASET.md).
 
 ## Methodology
 
@@ -87,28 +103,48 @@ This project builds a supervised classifier that recognizes six everyday activit
 |:---:|---|---|
 | 1 | Dataset understanding | Examine the dataset structure, features, labels, and activity classes. |
 | 2 | Exploratory data analysis | Analyze feature distributions and class frequencies. |
-| 3 | Data preprocessing | Load the predefined training and testing sets and prepare the features. |
-| 4 | Feature scaling | Standardize features so each contributes appropriately to distance calculations. |
-| 5 | Model development | Implement the KNN classifier. |
-| 6 | Hyperparameter optimization | Study the impact of different values of `K` on performance. |
+| 3 | Data preprocessing | Load the predefined training and testing sets, check shapes, missing values, and duplicates. |
+| 4 | Feature scaling | Standardize features (`StandardScaler`) so each contributes appropriately to distance calculations. |
+| 5 | Model development | Implement a baseline KNN classifier (`K=5`, uniform weights, Euclidean distance). |
+| 6 | Hyperparameter optimization | `GridSearchCV` with 5-fold stratified cross-validation over 28 configurations (140 fits). |
 | 7 | Model evaluation | Assess the model with accuracy, precision, recall, F1-score, and a confusion matrix. |
 | 8 | Discussion | Interpret findings and identify potential improvements. |
 
-## Visualisation du KNN
+The scaler and the classifier are chained in a single scikit-learn `Pipeline`, so the scaler is fitted only on the training part of each cross-validation fold. The test set never influences scaling or model selection (**no data leakage**).
 
-Le KNN classe un nouvel échantillon en cherchant ses `K` plus proches voisins dans l’ensemble d’entraînement, puis en retenant l’étiquette majoritaire. L’animation ci-dessous montre les voisins d’un échantillon de test lorsque `K` augmente (projection ACP, uniquement pour l’affichage).
+Search space:
+
+| Parameter | Values |
+|---|---|
+| `n_neighbors` | 3, 5, 7, 9, 11, 15, 21 |
+| `weights` | `uniform`, `distance` |
+| `metric` | `euclidean`, `manhattan` |
+
+Full details in [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md).
+
+## KNN Visualization
+
+KNN classifies a new sample by finding its `K` nearest neighbors in the training set and taking the majority label. The animation below shows the neighbors of a test sample as `K` increases (PCA projection, for display only).
 
 <div align="center">
-  <img src="assets/knn_visualization.gif" width="700" alt="Visualisation de l'algorithme KNN" />
+  <img src="assets/knn_visualization.gif" width="700" alt="KNN algorithm visualization" />
 </div>
 
 ## Project Structure
 
 ```text
 Human-Activity-Recognition/
+├── assets/
+│   └── knn_visualization.gif
+|
 ├── dataset/
 │   ├── train/
 │   └── test/
+|
+├── docs/
+│   ├── DATASET.md
+│   ├── METHODOLOGY.md
+│   └── RESULTS.md
 |
 ├── notebooks/
 │   ├── 01_data_exploration.ipynb
@@ -139,9 +175,11 @@ Human-Activity-Recognition/
 
 | Path | Description |
 |---|---|
+| `assets/` | Images and animations used in the documentation. |
 | `dataset/` | UCI HAR data with the predefined `train/` and `test/` split preserved. |
+| `docs/` | Extended documentation: dataset, methodology, results. |
 | `notebooks/` | Numbered notebooks covering exploration, preprocessing, training, and evaluation. |
-| `models/` | Trained KNN model and fitted scaler, saved to disk. |
+| `models/` | Trained pipeline (standard scaler + KNN), saved with Joblib. |
 | `results/` | Evaluation outputs: confusion matrix and classification report. |
 | `src/` | Reusable scripts for preprocessing, training, and evaluation. |
 | `requirements.txt` | Python dependencies. |
@@ -191,24 +229,78 @@ jupyter notebook
 ### Option 2: Scripts
 
 ```bash
-python src/preprocessing.py
-python src/train.py
-python src/evaluate.py
+python src/preprocessing.py   # load and check the data
+python src/train.py           # grid search + save the pipeline
+python src/evaluate.py        # test-set metrics + confusion matrix
 ```
 
 ## Results
 
-The experiments are in progress. Final metrics will be reported here once they are complete.
+Evaluation on the official test set (2,947 observations from volunteers unseen during training).
+
+<div align="center">
+  <img src="results/confusion_matrix.png" width="900" alt="Confusion matrix of the KNN model on the test set" />
+</div>
+
+### Overall metrics
 
 | Metric | Value |
 |---|:---:|
-| Best `K` | _TBD_ |
-| Accuracy | _TBD_ |
-| Macro precision | _TBD_ |
-| Macro recall | _TBD_ |
-| Macro F1-score | _TBD_ |
+| Accuracy | 0.905 |
+| Macro precision | 0.916 |
+| Macro recall | 0.899 |
+| Macro F1-score | 0.901 |
+| Weighted F1-score | 0.904 |
 
-Detailed outputs (confusion matrix and classification report) are saved in [`results/`](results/).
+### Per-class metrics
+
+| Activity | Precision | Recall | F1-score | Support |
+|---|:---:|:---:|:---:|:---:|
+| Walking | 0.846 | 0.994 | 0.914 | 496 |
+| Walking upstairs | 0.873 | 0.917 | 0.894 | 471 |
+| Walking downstairs | 0.990 | 0.733 | 0.843 | 420 |
+| Sitting | 0.953 | 0.788 | 0.863 | 491 |
+| Standing | 0.834 | 0.976 | 0.900 | 532 |
+| Laying | 0.998 | 0.985 | 0.992 | 537 |
+
+### Selected hyperparameters
+
+| Parameter | Value |
+|---|:---:|
+| Best `K` | _21_ |
+| Weights | _uniform_ |
+| Distance metric | _manhattan_ |
+| Mean CV accuracy | _0.874737_ |
+
+> Fill these in from `search.best_params_` and `search.best_score_` after running `train.py`.
+
+### Interpretation
+
+- **Laying** is almost perfectly recognized (F1 = 0.992): the phone's orientation relative to gravity is very distinctive.
+- **Sitting ↔ standing** is the main static confusion: 101 of 491 sitting samples (20.6 %) are predicted as standing. Both postures produce almost no motion and similar orientation.
+- **Walking downstairs** has the lowest recall (0.733): 12.4 % of samples are predicted as walking and 14.3 % as walking upstairs. Precision is high (0.990), so when the model predicts "downstairs" it is almost always right, but it misses many true cases.
+- **Dynamic activities** are mostly confused with each other, never with static postures.
+
+Additional detail in [`docs/RESULTS.md`](docs/RESULTS.md).
+
+## Limitations and Future Work
+
+- **Overlapping windows and subject leakage in CV.** Windows overlap by 50 % and several observations come from the same volunteer. With standard cross-validation, near-identical windows from one person can land in both training and validation folds, making CV accuracy more optimistic than test accuracy. A `GroupKFold` using `subject_train.txt` would give a more realistic estimate.
+- Compare KNN with decision trees, random forests, and SVMs.
+- Study feature selection or dimensionality reduction (e.g. PCA), which would also speed up KNN prediction.
+- Analyze misclassified samples in more depth, especially downstairs and sitting/standing.
+- Test on new smartphone recordings, respecting the expected feature format.
+- Consider a lightweight model for embedded deployment.
+
+Results depend on the dataset, how it was collected, and the provided features; they do not guarantee identical performance in every real-world situation.
+
+## Documentation
+
+| Document | Content |
+|---|---|
+| [`docs/DATASET.md`](docs/DATASET.md) | Dataset description, files, split, and feature types |
+| [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) | Pipeline, leakage prevention, cross-validation, hyperparameters |
+| [`docs/RESULTS.md`](docs/RESULTS.md) | Metric definitions, full results, confusion analysis |
 
 ## Technologies
 
@@ -221,10 +313,11 @@ Detailed outputs (confusion matrix and classification report) are saved in [`res
 | [Matplotlib](https://matplotlib.org/) | Data visualization |
 | [Seaborn](https://seaborn.pydata.org/) | Statistical visualization |
 | [Scikit-learn](https://scikit-learn.org/) | Model implementation and evaluation |
+| [Joblib](https://joblib.readthedocs.io/) | Model persistence |
 
 ## Academic Context
 
-This project was developed as part of the Computer Engineering program.
+This project was developed as part of the Electronic Systems, Computer Science, and Network Engineering (Computer Engineering) program (module *Python avancé*, academic year 2026–2027).
 
 | | |
 |---|---|
@@ -240,7 +333,8 @@ This project was developed as part of the Computer Engineering program.
 
 ## References
 
-Reyes-Ortiz, J., Anguita, D., Ghio, A., Oneto, L., & Parra, X. (2013). *Human Activity Recognition Using Smartphones*. UCI Machine Learning Repository. https://doi.org/10.24432/C54S4K
+- Reyes-Ortiz, J., Anguita, D., Ghio, A., Oneto, L., & Parra, X. (2013). *Human Activity Recognition Using Smartphones*. UCI Machine Learning Repository. https://doi.org/10.24432/C54S4K
+- Pedregosa, F. et al. (2011). *Scikit-learn: Machine Learning in Python*. Journal of Machine Learning Research, 12, 2825–2830.
 
 ## License
 
