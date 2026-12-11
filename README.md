@@ -308,14 +308,14 @@ Results depend on the dataset, how it was collected, and the provided features; 
 
 | Tool | Purpose |
 |---|---|
-| [Python](https://www.python.org/) | Core programming language |
-| [Jupyter Notebook](https://jupyter.org/) | Interactive experimentation and analysis |
-| [NumPy](https://numpy.org/) | Numerical computing |
-| [Pandas](https://pandas.pydata.org/) | Data manipulation and analysis |
-| [Matplotlib](https://matplotlib.org/) | Data visualization |
-| [Seaborn](https://seaborn.pydata.org/) | Statistical visualization |
-| [Scikit-learn](https://scikit-learn.org/) | Model implementation and evaluation |
-| [Joblib](https://joblib.readthedocs.io/) | Model persistence |
+| **[Python](https://www.python.org/)** | Core programming language |
+| **[Jupyter Notebook](https://jupyter.org/)** | Interactive experimentation and analysis |
+| **[NumPy](https://numpy.org/)** | Numerical computing |
+| **[Pandas](https://pandas.pydata.org/)** | Data manipulation and analysis |
+| **[Matplotlib](https://matplotlib.org/)** | Data visualization |
+| **[Seaborn](https://seaborn.pydata.org/)** | Statistical visualization |
+| **[Scikit-learn](https://scikit-learn.org/)** | Model implementation and evaluation |
+| **[Joblib](https://joblib.readthedocs.io/)** | Model persistence |
 
 ## Academic Context
 
