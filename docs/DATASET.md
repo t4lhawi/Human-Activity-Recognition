@@ -17,7 +17,7 @@ Thirty volunteers performed six activities while wearing a smartphone at the wai
 | Test observations | 2,947 |
 | Total | 10,299 |
 
-These values come from the official documentation and should be confirmed when the files are loaded (shapes, missing values, duplicates).
+These values come from the official documentation and were confirmed when the files were loaded: the training set contains 21 volunteers and the test set 9 (no volunteer in common), there are no missing values and no duplicated rows, and all feature values lie in [-1, 1].
 
 ## Classes
 
@@ -44,7 +44,7 @@ Rows are aligned across the `X`, `y`, and `subject` files of the same split.
 
 ## Features
 
-The 561 features are **already extracted** from the raw signals: statistics (mean, standard deviation, min, max, and others) computed in the time and frequency domains. The classifier learns from these prepared variables, not from raw sensor streams.
+The 561 features are **already extracted** from the raw signals: statistics (mean, standard deviation, min, max, and others) computed in the time and frequency domains. The classifier learns from these prepared variables, not from raw sensor streams. Although all values lie in [-1, 1], the spread differs a lot between features (standard deviations from about 0.04 to 0.75), so standardization is still applied before computing distances.
 
 ## Train/test split
 

@@ -3,7 +3,7 @@
 ## Workflow
 
 ```
-Load & check data → Standardize → KNN classifier → Cross-validation → Test evaluation
+Load & check data → Standardize → KNN classifier → Cross-validation by volunteer → Test evaluation
 ```
 
 ## 1. Exploration
@@ -23,28 +23,42 @@ KNN relies on distances, so features must be on comparable scales. `StandardScal
 
 - During cross-validation, the scaler is fitted on the training part of each fold only, then applied to the matching validation fold.
 - The test set is never used to compute means or standard deviations.
+- Because the scaler lives inside the pipeline, the model is trained on the **raw** features (`X_train.txt`). The saved pipeline must therefore also receive **raw** test data, never the already-standardized arrays written by `preprocessing.py`; otherwise the standardization would be applied twice.
 
 ## 4. Baseline model
 
 `K = 5`, uniform weights, Euclidean distance. This is the reference point for the tuned configurations.
 
-## 5. Hyperparameter search
+A sweep over `K = 1, 3, 5, 7, 9, 11, 15, 21, 31, 41, 51, 71, 101` (uniform weights, Euclidean distance) shows how accuracy evolves with `K`. The range goes well beyond the values searched in step 6 so that the curve can be seen to level off or decline rather than stopping at the edge of the range.
 
-`GridSearchCV` with `StratifiedKFold(n_splits=5, shuffle=True, random_state=42)` and accuracy as the scoring metric.
+## 5. Cross-validation by volunteer
+
+All cross-validation (baseline, `K` sweep, grid search) uses `GroupKFold(n_splits=5)` with the volunteer ID (`subject_train.txt`) as the group:
+
+- All observations of one volunteer fall in the same fold.
+- This matters because windows overlap by 50 % and each volunteer contributes many near-identical observations. With a plain (stratified or shuffled) split, neighboring windows of the same person would land in both the training and validation folds, and the model would be validated on people it has already seen. CV accuracy would then be over-optimistic.
+- With `GroupKFold`, each validation fold contains only unseen volunteers, which matches the situation of the official test set.
+- The training set has 21 volunteers, so each fold holds 4 or 5 of them. `GroupKFold` is deterministic, so no seed is needed.
+
+## 6. Hyperparameter search
+
+`GridSearchCV` with the grouped cross-validation above and accuracy as the scoring metric.
 
 | Parameter | Values |
 |---|---|
-| `n_neighbors` | 3, 5, 7, 9, 11, 15, 21 |
+| `n_neighbors` | 3, 5, 7, 9, 11, 15, 21, 31, 41, 51, 71 |
 | `weights` | `uniform`, `distance` |
 | `metric` | `euclidean`, `manhattan` |
 
-7 × 2 × 2 = **28 configurations**, 28 × 5 = **140 fits**. The best mean CV accuracy wins. The fixed seed makes the folds reproducible, and shuffling avoids folds built from sorted data.
+11 × 2 × 2 = **44 configurations**, 44 × 5 = **220 fits**. The best mean CV accuracy wins.
+
+After the search, the code checks that the best `n_neighbors` is not at the edge of the grid. A best value at the edge means the true optimum may lie outside the tested range, and the grid should be widened before drawing conclusions. (An earlier version of this project searched `K` only up to 21 and selected exactly 21, which is why the grid was extended.)
 
 ```python
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.neighbors import KNeighborsClassifier
-from sklearn.model_selection import GridSearchCV, StratifiedKFold
+from sklearn.model_selection import GridSearchCV, GroupKFold
 import joblib
 
 pipe = Pipeline([
@@ -53,30 +67,34 @@ pipe = Pipeline([
 ])
 
 param_grid = {
-    "knn__n_neighbors": [3, 5, 7, 9, 11, 15, 21],
+    "knn__n_neighbors": [3, 5, 7, 9, 11, 15, 21, 31, 41, 51, 71],
     "knn__weights": ["uniform", "distance"],
     "knn__metric": ["euclidean", "manhattan"],
 }
 
-cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+cv = GroupKFold(n_splits=5)
 search = GridSearchCV(pipe, param_grid, cv=cv, scoring="accuracy", n_jobs=-1)
-search.fit(X_train, y_train)
+search.fit(X_train, y_train, groups=subject_train)
 
-joblib.dump(search.best_estimator_, "models/knn_pipeline.joblib")
+joblib.dump(search.best_estimator_, "models/knn_model.joblib")
 ```
 
-## 6. Final evaluation
+## 7. Final evaluation
 
-The saved pipeline is applied once to the test set. See [RESULTS.md](RESULTS.md) for metrics.
+The saved pipeline is applied once to the raw test set. The test set must not guide any choice of model or hyperparameters. See [RESULTS.md](RESULTS.md) for metrics.
 
 ## Code organization
 
 | Module | Role |
 |---|---|
-| `src/preprocessing.py` | Load and check data |
-| `src/train.py` | Build pipeline, cross-validate, search, save model |
-| `src/evaluate.py` | Load model, predict on test, compute metrics and plots |
+| `src/preprocessing.py` | Load and check data (shared helpers `load_split`, `ACTIVITY_LABELS`); standardize and save the prepared arrays and `scaler.joblib` for standalone use |
+| `src/train.py` | Build pipeline, cross-validate by volunteer, search, save model |
+| `src/evaluate.py` | Load model, predict on raw test data, compute metrics and plots |
 
-## Known methodological limit
+The notebooks in `notebooks/` follow the same steps. `train.py` and `evaluate.py` do not read the files written by `preprocessing.py`: the pipeline standardizes raw data itself.
 
-Windows overlap by 50 % and each volunteer contributes many observations. In plain stratified CV, neighboring windows from the same person can fall in both the training and validation folds. CV accuracy can then be more optimistic than test accuracy, where participants are new. A `GroupKFold` using `subject_train.txt` as groups would reduce this gap.
+## Remaining methodological limits
+
+- **Few volunteers.** With 21 training volunteers and 5 folds, each fold contains only 4 or 5 people, so fold scores vary noticeably. Differences between the best configurations are often smaller than that variation and should not be over-interpreted.
+- **Grid boundaries.** Any grid search only finds the best value within the range it was given; check that the selected values are not at the edge.
+- **Single test split.** The test set gives one estimate from 9 held-out volunteers, without a confidence interval.

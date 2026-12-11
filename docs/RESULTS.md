@@ -2,7 +2,7 @@
 
 Evaluation on the official test set: **2,947 observations**, volunteers unseen during training.
 
-> The figures below are computed from the confusion matrix in [`results/confusion_matrix.png`](../results/confusion_matrix.png). The selected hyperparameters (`K`, weights, metric) and the mean CV accuracy are still to be filled in from `search.best_params_` and `search.best_score_`.
+> The figures below are computed from the confusion matrix in [`results/confusion_matrix.png`](../results/confusion_matrix.png). They come from a run made with the earlier search grid (`K` up to 21); the grid was then extended, so **rerun training and evaluation and refresh every number on this page**. The selected hyperparameters (`K`, weights, metric) and the mean CV accuracy (grouped by volunteer) are still to be filled in from `search.best_params_` and `search.best_score_`.
 
 ## Metric definitions
 
@@ -33,7 +33,7 @@ For a class *c* with true positives TP, false positives FP, and false negatives 
 | Walking upstairs | 0.873 | 0.917 | 0.894 | 471 |
 | Walking downstairs | 0.990 | 0.733 | 0.843 | 420 |
 | Sitting | 0.953 | 0.788 | 0.863 | 491 |
-| Standing | 0.834 | 0.976 | 0.900 | 532 |
+| Standing | 0.834 | 0.976 | 0.899 | 532 |
 | Laying | 0.998 | 0.985 | 0.992 | 537 |
 
 ## Confusion matrix (counts)
@@ -57,9 +57,9 @@ Rows are true activities, columns are predicted.
 2. **Sitting vs. standing** is the main static error: 101 sitting samples (20.6 %) are labeled standing, and 13 standing samples (2.4 %) are labeled sitting.
 3. **Walking downstairs** has the lowest recall (0.733). 52 samples (12.4 %) go to walking and 60 (14.3 %) to upstairs. Its precision is 0.990, so the model rarely predicts "downstairs" wrongly; it just under-predicts it.
 4. **Walking** has high recall (0.994) but lower precision (0.846), because it absorbs errors from the two stair classes.
-5. Errors stay **within groups**: dynamic activities are confused with each other, static ones with each other. Only 6 laying samples are labeled sitting and 2 standing; there is no dynamic/static mix-up of note.
+5. Errors stay **within groups**: dynamic activities are confused with each other, static ones with each other. No dynamic sample is predicted as a static posture, and the only static-to-dynamic errors are 2 sitting samples predicted as upstairs. Laying is confused with the other static classes only marginally (6 labeled sitting, 2 standing).
 
 ## Caveats
 
 - Results depend on this dataset, its collection conditions, and its pre-computed features.
-- A single test split of held-out volunteers gives one estimate; it carries no confidence interval.
+- A single test split of held-out volunteers (9 people) gives one estimate; it carries no confidence interval, and per-volunteer accuracy varies (see `results/accuracy_per_subject.png`).
