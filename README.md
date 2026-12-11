@@ -154,7 +154,7 @@ Human-Activity-Recognition/
 |
 ├── models/
 │   ├── knn_model.joblib
-│   └── scaler.pkl
+│   └── scaler.joblib
 |
 ├── results/
 │   ├── accuracy_per_subject.png
@@ -270,7 +270,7 @@ Evaluation on the official test set (2,947 observations from volunteers unseen d
 | Best `K` | _21_ |
 | Weights | _uniform_ |
 | Distance metric | _manhattan_ |
-| Mean CV accuracy | _0.874737_ |
+| Mean CV accuracy | _0.895_ |
 
 > Fill these in from `search.best_params_` and `search.best_score_` after running `train.py`.
 

@@ -56,8 +56,8 @@ def check_consistency(X_train, y_train, subject_train, X_test, y_test, subject_t
     print("Valeurs manquantes dans X_test  :", X_test.isnull().sum().sum())
     print("Lignes dupliquées dans X_train  :", X_train.duplicated().sum())
     print("Lignes dupliquées dans X_test   :", X_test.duplicated().sum())
-    print("Labels présents dans train      :", sorted(y_train.unique()))
-    print("Labels présents dans test       :", sorted(y_test.unique()))
+    print("Labels présents dans train      :", sorted(y_train.unique().tolist()))
+    print("Labels présents dans test       :", sorted(y_test.unique().tolist()))
     print("Volontaires communs train/test  :",
           set(subject_train) & set(subject_test))
 
@@ -82,10 +82,10 @@ def save_outputs(scaler, X_train_scaled, X_test_scaled,
     np.save(PROCESSED_PATH / "y_test.npy", y_test.to_numpy())
     np.save(PROCESSED_PATH / "subject_train.npy", subject_train.to_numpy())
     np.save(PROCESSED_PATH / "subject_test.npy", subject_test.to_numpy())
-    joblib.dump(scaler, MODELS_PATH / "scaler.pkl")
+    joblib.dump(scaler, MODELS_PATH / "scaler.joblib")
 
     print(f"Données prétraitées sauvegardées dans {PROCESSED_PATH}")
-    print(f"Scaler sauvegardé dans {MODELS_PATH / 'scaler.pkl'}")
+    print(f"Scaler sauvegardé dans {MODELS_PATH / 'scaler.joblib'}")
 
 
 def main():

@@ -18,10 +18,12 @@ from sklearn.preprocessing import StandardScaler
 
 from preprocessing import MODELS_PATH, load_split
 
-K_VALUES = [1, 3, 5, 7, 9, 11, 15, 21]
+# Plage étendue jusqu'à 101 : l'accuracy montait encore à k = 21, il faut
+# vérifier qu'elle finit par se stabiliser ou diminuer.
+K_VALUES = [1, 3, 5, 7, 9, 11, 15, 21, 31, 41, 51, 71, 101]
 
 PARAM_GRID = {
-    "knn__n_neighbors": [3, 5, 7, 9, 11, 15, 21],
+    "knn__n_neighbors": [3, 5, 7, 9, 11, 15, 21, 31, 41, 51, 71],
     "knn__weights": ["uniform", "distance"],
     "knn__metric": ["euclidean", "manhattan"],
 }
@@ -87,6 +89,13 @@ def main():
     search = grid_search(X_train, y_train, subject_train, cv)
     print("Meilleurs hyperparamètres :", search.best_params_)
     print(f"Meilleure accuracy moyenne (CV) : {search.best_score_:.4f}")
+
+    # Vérifier que le meilleur k n'est pas au bord de la grille testée
+    k_grid = PARAM_GRID["knn__n_neighbors"]
+    best_k = search.best_params_["knn__n_neighbors"]
+    if best_k in (min(k_grid), max(k_grid)):
+        print(f"Attention : k = {best_k} est au bord de la grille {k_grid}. "
+              "Élargissez la grille dans cette direction avant de conclure.")
 
     cols = [
         "param_knn__n_neighbors", "param_knn__weights", "param_knn__metric",
