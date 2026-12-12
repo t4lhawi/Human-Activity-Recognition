@@ -1,6 +1,6 @@
 # Dataset
 
-Source: [UCI Human Activity Recognition Using Smartphones](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones) (Anguita et al., 2013), licensed CC BY 4.0.
+### Source: [UCI Human Activity Recognition Using Smartphones](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones) (Anguita et al., 2013), licensed CC BY 4.0.
 
 ## Collection
 
