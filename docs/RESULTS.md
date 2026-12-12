@@ -9,11 +9,40 @@ Evaluation on the official test set: **2,947 observations**, volunteers unseen d
 For a class *c* with true positives TP, false positives FP, and false negatives FN:
 
 - **Accuracy** = correct predictions / total predictions
-- **Precision** = TP / (TP + FP)
-- **Recall** = TP / (TP + FN)
-- **F1** = 2 · precision · recall / (precision + recall)
-- **Macro average**: unweighted mean over classes
-- **Weighted average**: mean weighted by class size
+
+  ```math
+  \LARGE \text{Accuracy} = \dfrac{TP + TN}{TP + TN + FP + FN}
+  ```
+
+- **Precision**
+
+  ```math
+  \LARGE \text{Precision} = \dfrac{TP}{TP + FP}
+  ```
+
+- **Recall**
+
+  ```math
+  \LARGE \text{Recall} = \dfrac{TP}{TP + FN}
+  ```
+
+- **F1**
+
+  ```math
+  \LARGE F_1 = \dfrac{2 \cdot \text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}
+  ```
+
+- **Macro average** : moyenne non pondérée sur $`C`$ classes, où $`m_c`$ est la métrique de la classe $`c`$
+
+  ```math
+  \LARGE \text{Macro-}m = \dfrac{1}{C}\sum_{c=1}^{C} m_c
+  ```
+
+- **Weighted average** : moyenne pondérée par la taille des classes, où $`n_c`$ est le nombre d'échantillons réels de la classe $`c`$ et $`N = \sum_c n_c`$
+
+  ```math
+  \LARGE \text{Weighted-}m = \sum_{c=1}^{C} \dfrac{n_c}{N}\, m_c
+  ```
 
 ## Overall
 
