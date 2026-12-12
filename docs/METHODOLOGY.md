@@ -2,8 +2,12 @@
 
 ## Workflow
 
-```
-Load & check data → Standardize → KNN classifier → Cross-validation by volunteer → Test evaluation
+```mermaid
+flowchart TD
+    A[Load & check data] --> B[Standardize]
+    B --> C[KNN classifier]
+    C --> D[Cross-validation by volunteer]
+    D --> E[Test evaluation]
 ```
 
 ## 1. Exploration
