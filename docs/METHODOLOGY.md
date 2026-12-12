@@ -3,11 +3,11 @@
 ## Workflow
 
 ```mermaid
-flowchart TD
-    A[Load & check data] --> B[Standardize]
-    B --> C[KNN classifier]
-    C --> D[Cross-validation by volunteer]
-    D --> E[Test evaluation]
+flowchart LR
+    A[Load &<br/>check data] --> B[Standardize]
+    B --> C[KNN<br/>classifier]
+    C --> D[Cross-validation<br/>by volunteer]
+    D --> E[Test<br/>evaluation]
 ```
 
 ## 1. Exploration
