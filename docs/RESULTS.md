@@ -8,41 +8,41 @@ Evaluation on the official test set: **2,947 observations**, volunteers unseen d
 
 For a class *c* with true positives TP, false positives FP, and false negatives FN:
 
-- **Accuracy** = correct predictions / total predictions
+- ### **Accuracy** = correct predictions / total predictions
 
-  ```math
-  \LARGE \text{Accuracy} = \dfrac{TP + TN}{TP + TN + FP + FN}
-  ```
+```math
+\large \text{Accuracy} = \dfrac{TP + TN}{TP + TN + FP + FN}
+```
 
-- **Precision**
+- ### **Precision**
 
-  ```math
-  \LARGE \text{Precision} = \dfrac{TP}{TP + FP}
-  ```
+```math
+\large \text{Precision} = \dfrac{TP}{TP + FP}
+```
 
-- **Recall**
+- ### **Recall**
 
-  ```math
-  \LARGE \text{Recall} = \dfrac{TP}{TP + FN}
-  ```
+```math
+\large \text{Recall} = \dfrac{TP}{TP + FN}
+```
 
-- **F1**
+- ### **F1**
 
-  ```math
-  \LARGE F_1 = \dfrac{2 \cdot \text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}
-  ```
+```math
+\large F_1 = \dfrac{2 \cdot \text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}
+```
 
-- **Macro average** : moyenne non pondérée sur $`C`$ classes, où $`m_c`$ est la métrique de la classe $`c`$
+- ### **Macro average** : moyenne non pondérée sur $`C`$ classes, où $`m_c`$ est la métrique de la classe $`c`$
 
-  ```math
-  \LARGE \text{Macro-}m = \dfrac{1}{C}\sum_{c=1}^{C} m_c
-  ```
+```math
+\large \text{Macro-}m = \dfrac{1}{C}\sum_{c=1}^{C} m_c
+```
 
-- **Weighted average** : moyenne pondérée par la taille des classes, où $`n_c`$ est le nombre d'échantillons réels de la classe $`c`$ et $`N = \sum_c n_c`$
+- ### **Weighted average** : moyenne pondérée par la taille des classes, où $`n_c`$ est le nombre d'échantillons réels de la classe $`c`$ et $`N = \sum_c n_c`$
 
-  ```math
-  \LARGE \text{Weighted-}m = \sum_{c=1}^{C} \dfrac{n_c}{N}\, m_c
-  ```
+```math
+\large \text{Weighted-}m = \sum_{c=1}^{C} \dfrac{n_c}{N}\, m_c
+```
 
 ## Overall
 
