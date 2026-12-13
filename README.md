@@ -326,7 +326,7 @@ This project was developed as part of the Electronic Systems, Computer Science, 
 | **Institution** | [National School of Applied Sciences of Oujda (ENSAO)](https://ensao.ump.ma/fr) |
 | **University** | [Mohammed First University (UMP)](https://www.ump.ma/) |
 | **Program** | Computer Engineering |
-| **Supervisor** | Mr. Mohamed Emharref |
+| **Supervisor** | Mr. [Mohamed Emharref](https://www.linkedin.com/in/mohamed-emharraf-45998823/) |
 
 ## Authors
 
