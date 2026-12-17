@@ -1,8 +1,8 @@
-<div align="center">
+<h4 align="center">
 
-#### [English](README.md) | [Français](README.fr.md)
+[English](README.md) | [Français](README.fr.md)
 
-</div>
+</h4>
 
 ---
 
