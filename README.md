@@ -1,5 +1,11 @@
 <div align="center">
 
+### [English](README.md) | [Français](README.fr.md)
+
+</div>
+
+<div align="center">
+
 # Human Activity Recognition with K-Nearest Neighbors
 
 **Classifying Six Physical Activities From Smartphone Inertial Sensor Data**
@@ -169,7 +175,8 @@ Human-Activity-Recognition/
 |
 ├── .gitignore
 |
-├── README.md
+├── README.md       ← English
+├── README.fr.md    ← French
 |
 └── requirements.txt
 ```
