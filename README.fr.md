@@ -4,6 +4,8 @@
 
 </div>
 
+---
+
 <div align="center">
 
 # Reconnaissance d’activités humaines avec les K plus proches voisins

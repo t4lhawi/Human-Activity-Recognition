@@ -4,6 +4,8 @@
 
 </div>
 
+---
+
 <div align="center">
 
 # Human Activity Recognition with K-Nearest Neighbors
