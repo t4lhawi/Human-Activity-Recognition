@@ -197,12 +197,29 @@ Human-Activity-Recognition/
 
 ## Getting Started
 
-### Prerequisites
+Choose how you want to run the project.
+
+### Option A: Google Colab (no installation)
+
+Nothing to install: you only need a Google account. Click a badge, then **Runtime → Run all**.
+
+| Notebook | Open |
+|---|---|
+| **01 Data exploration** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/t4lhawi/Human-Activity-Recognition/blob/main/notebooks/01_data_exploration.ipynb) |
+| **02 Data preprocessing** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/t4lhawi/Human-Activity-Recognition/blob/main/notebooks/02_data_preprocessing.ipynb) |
+| **03 KNN model training** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/t4lhawi/Human-Activity-Recognition/blob/main/notebooks/03_knn_model_training.ipynb) |
+| **04 Model evaluation** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/t4lhawi/Human-Activity-Recognition/blob/main/notebooks/04_model_evaluation.ipynb) |
+
+The first cell of each notebook clones the repository and downloads the dataset automatically. Run the notebooks in order, within the same session.
+
+### Option B: Run locally
+
+#### Prerequisites
 
 - Python 3.9 or later
 - `pip` (or `conda`)
 
-### Installation
+#### Installation
 
 ```bash
 # 1. Clone the repository
@@ -217,13 +234,15 @@ source venv/bin/activate        # On Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### Dataset Setup
+#### Dataset Setup
 
 Download the dataset from the [UCI repository](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones) and extract it into `dataset/`, keeping the original `train/` and `test/` folders intact.
 
 ## Usage
 
-### Option 1: Notebooks (recommended)
+> On Google Colab, just open the notebooks (Option A above). This section is for local runs.
+
+### Notebooks (recommended)
 
 Launch Jupyter and run the notebooks in order:
 
@@ -236,14 +255,13 @@ jupyter notebook
 3. `03_knn_model_training.ipynb`
 4. `04_model_evaluation.ipynb`
 
-### Option 2: Scripts
+### Scripts
 
 ```bash
 python src/preprocessing.py   # check the data, save standardized arrays + scaler (optional: not needed by the next two scripts)
 python src/train.py           # grouped cross-validation, grid search, save the pipeline
 python src/evaluate.py        # test-set metrics + confusion matrix
 ```
-
 ## Results
 
 Evaluation on the official test set (2,947 observations from volunteers unseen during training).
