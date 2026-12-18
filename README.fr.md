@@ -197,12 +197,29 @@ Human-Activity-Recognition/
 
 ## Prise en main
 
-### Prérequis
+Choisissez la façon dont vous souhaitez exécuter le projet.
+
+### Option A : Google Colab (sans installation)
+
+Rien à installer : un compte Google suffit. Cliquez sur un badge, puis sur **Exécution → Tout exécuter**.
+
+| Notebook | Ouvrir |
+|---|---|
+| **01 Exploration des données** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/t4lhawi/Human-Activity-Recognition/blob/main/notebooks/01_data_exploration.ipynb) |
+| **02 Prétraitement des données** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/t4lhawi/Human-Activity-Recognition/blob/main/notebooks/02_data_preprocessing.ipynb) |
+| **03 Entraînement du modèle KNN** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/t4lhawi/Human-Activity-Recognition/blob/main/notebooks/03_knn_model_training.ipynb) |
+| **04 Évaluation du modèle** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/t4lhawi/Human-Activity-Recognition/blob/main/notebooks/04_model_evaluation.ipynb) |
+
+La première cellule de chaque notebook clone le dépôt et télécharge automatiquement le jeu de données. Exécutez les notebooks dans l'ordre, au sein de la même session.
+
+### Option B : Exécution en local
+
+#### Prérequis
 
 - Python 3.9 ou version ultérieure
 - `pip` (ou `conda`)
 
-### Installation
+#### Installation
 
 ```bash
 # 1. Cloner le dépôt
@@ -217,15 +234,17 @@ source venv/bin/activate        # Sous Windows : venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### Préparation des données
+#### Mise en place du jeu de données
 
-Téléchargez le jeu de données depuis le [dépôt UCI](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones) et extrayez-le dans `dataset/`, en conservant les dossiers `train/` et `test/` tels quels.
+Téléchargez le jeu de données depuis le [dépôt UCI](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones) et extrayez-le dans `dataset/`, en conservant intacts les dossiers d'origine `train/` et `test/`.
 
 ## Utilisation
 
-### Option 1 : notebooks (recommandé)
+> Sur Google Colab, ouvrez simplement les notebooks (Option A ci-dessus). Cette section concerne l'exécution en local.
 
-Lancez Jupyter et exécutez les notebooks dans l’ordre :
+### Notebooks (recommandé)
+
+Lancez Jupyter et exécutez les notebooks dans l'ordre :
 
 ```bash
 jupyter notebook
@@ -236,10 +255,10 @@ jupyter notebook
 3. `03_knn_model_training.ipynb`
 4. `04_model_evaluation.ipynb`
 
-### Option 2 : scripts
+### Scripts
 
 ```bash
-python src/preprocessing.py   # vérifie les données, enregistre les tableaux standardisés + le scaler (facultatif pour les deux scripts suivants)
+python src/preprocessing.py   # vérifier les données, sauvegarder les tableaux standardisés + le scaler (optionnel : non requis par les deux scripts suivants)
 python src/train.py           # validation croisée groupée, recherche par grille, sauvegarde du pipeline
 python src/evaluate.py        # métriques sur le test + matrice de confusion
 ```

@@ -262,6 +262,7 @@ python src/preprocessing.py   # check the data, save standardized arrays + scale
 python src/train.py           # grouped cross-validation, grid search, save the pipeline
 python src/evaluate.py        # test-set metrics + confusion matrix
 ```
+
 ## Results
 
 Evaluation on the official test set (2,947 observations from volunteers unseen during training).
