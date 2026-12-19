@@ -203,6 +203,8 @@ Choose how you want to run the project.
 
 Nothing to install: you only need a Google account. Click a badge, then **Runtime → Run all**.
 
+<div align="center">
+
 | Notebook | Open |
 |---|---|
 | **01 Data exploration** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/t4lhawi/Human-Activity-Recognition/blob/main/notebooks/01_data_exploration.ipynb) |
@@ -210,7 +212,9 @@ Nothing to install: you only need a Google account. Click a badge, then **Runtim
 | **03 KNN model training** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/t4lhawi/Human-Activity-Recognition/blob/main/notebooks/03_knn_model_training.ipynb) |
 | **04 Model evaluation** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/t4lhawi/Human-Activity-Recognition/blob/main/notebooks/04_model_evaluation.ipynb) |
 
-The first cell of each notebook clones the repository and downloads the dataset automatically. Run the notebooks in order, within the same session.
+</div>
+
+> The first cell of each notebook clones the repository and downloads the dataset automatically. Run the notebooks in order, within the same session.
 
 ### Option B: Run locally
 
