@@ -59,12 +59,16 @@ This project builds a supervised classifier that recognizes six everyday activit
 
 ## Key Results
 
+<div align="center">
+  
 | Metric (test set, 2,947 samples) | Value |
 |---|:---:|
 | Accuracy | **90.5 %** |
 | Macro F1-score | 0.901 |
 | Best-recognized activity | Laying (F1 = 0.992) |
 | Hardest activity | Walking downstairs (recall = 0.733) |
+
+</div>
 
 The model recognizes postures and flat walking very well. Most errors occur between **sitting and standing** and between the **three walking activities**. See [Results](#results) for the full breakdown.
 
@@ -82,6 +86,8 @@ The model recognizes postures and flat walking very well. Most errors occur betw
 
 **[UCI Human Activity Recognition Using Smartphones](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones)**
 
+<div align="center">
+  
 | Property | Value |
 |---|---|
 | Participants | 30 volunteers (smartphone worn at the waist) |
@@ -92,7 +98,11 @@ The model recognizes postures and flat walking very well. Most errors occur betw
 | Observations | 10,299 (7,352 train / 2,947 test) |
 | Activity classes | 6 |
 
+</div>
+
 ### Activity Classes
+
+<div align="center">
 
 | Label | Activity | Activity (French) | Nature |
 |:---:|---|---|---|
@@ -103,9 +113,13 @@ The model recognizes postures and flat walking very well. Most errors occur betw
 | 5 | Standing | Debout | Static |
 | 6 | Laying | Allongé | Static |
 
+</div>
+
 > **Note:** The dataset ships with a predefined train/test split, made **by volunteer**: test participants never appear in the training set. This split is preserved throughout development and evaluation, so results are comparable with published work and measure generalization to *new people*. More details in [`docs/DATASET.md`](docs/DATASET.md).
 
 ## Methodology
+
+<div align="center">
 
 | Step | Stage | Description |
 |:---:|---|---|
@@ -118,15 +132,21 @@ The model recognizes postures and flat walking very well. Most errors occur betw
 | 7 | Model evaluation | Assess the model with accuracy, precision, recall, F1-score, and a confusion matrix. |
 | 8 | Discussion | Interpret findings and identify potential improvements. |
 
+</div>
+
 The scaler and the classifier are chained in a single scikit-learn `Pipeline`, so the scaler is fitted only on the training part of each cross-validation fold. Folds are built with `GroupKFold` on the volunteer ID, so validation folds contain only volunteers unseen during training, as the test set does. The test set never influences scaling or model selection (**no data leakage**).
 
 Search space:
+
+<div align="center">
 
 | Parameter | Values |
 |---|---|
 | `n_neighbors` | 3, 5, 7, 9, 11, 15, 21, 31, 41, 51, 71 |
 | `weights` | `uniform`, `distance` |
 | `metric` | `euclidean`, `manhattan` |
+
+</div>
 
 Full details in [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md).
 
@@ -277,6 +297,8 @@ Evaluation on the official test set (2,947 observations from volunteers unseen d
 
 ### Overall metrics
 
+<div align="center">
+
 | Metric | Value |
 |---|:---:|
 | Accuracy | 0.905 |
@@ -285,7 +307,11 @@ Evaluation on the official test set (2,947 observations from volunteers unseen d
 | Macro F1-score | 0.901 |
 | Weighted F1-score | 0.904 |
 
+</div>
+
 ### Per-class metrics
+
+<div align="center">
 
 | Activity | Precision | Recall | F1-score | Support |
 |---|:---:|:---:|:---:|:---:|
@@ -296,7 +322,11 @@ Evaluation on the official test set (2,947 observations from volunteers unseen d
 | Standing | 0.834 | 0.976 | 0.899 | 532 |
 | Laying | 0.998 | 0.985 | 0.992 | 537 |
 
+</div>
+
 ### Selected hyperparameters
+
+<div align="center">
 
 | Parameter | Value |
 |---|:---:|
@@ -304,6 +334,8 @@ Evaluation on the official test set (2,947 observations from volunteers unseen d
 | Weights | _uniform_ |
 | Distance metric | _manhattan_ |
 | Mean CV accuracy | _0.895_ |
+
+</div>
 
 > Values from `search.best_params_` and `search.best_score_` (5-fold `GroupKFold` by volunteer).
 
@@ -330,13 +362,19 @@ Results depend on the dataset, how it was collected, and the provided features; 
 
 ## Documentation
 
+<div align="center">
+  
 | Document | Content |
 |---|---|
 | [`docs/DATASET.md`](docs/DATASET.md) | Dataset description, files, split, and feature types |
 | [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) | Pipeline, leakage prevention, cross-validation, hyperparameters |
 | [`docs/RESULTS.md`](docs/RESULTS.md) | Metric definitions, full results, confusion analysis |
 
+</div>
+
 ## Technologies
+
+<div align="center">
 
 | Tool | Purpose |
 |---|---|
@@ -349,9 +387,13 @@ Results depend on the dataset, how it was collected, and the provided features; 
 | **[Scikit-learn](https://scikit-learn.org/)** | Model implementation and evaluation |
 | **[Joblib](https://joblib.readthedocs.io/)** | Model persistence |
 
+</div>
+
 ## Academic Context
 
 This project was developed as part of the Electronic Systems, Computer Science, and Network Engineering (Computer Engineering) program (module *Python avancé*, academic year 2026–2027).
+
+<div align="center">
 
 | | |
 |---|---|
@@ -359,6 +401,8 @@ This project was developed as part of the Electronic Systems, Computer Science, 
 | **University** | [Mohammed First University (UMP)](https://www.ump.ma/) |
 | **Program** | Computer Engineering |
 | **Supervisor** | Mr. [Mohamed Emharref](https://www.linkedin.com/in/mohamed-emharraf-45998823/) |
+
+</div>
 
 ## Authors
 
