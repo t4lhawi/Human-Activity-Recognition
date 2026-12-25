@@ -155,6 +155,10 @@ Human-Activity-Recognition/
 │   ├── METHODOLOGY.md
 │   └── RESULTS.md
 │
+├── reports/
+│   ├── HAR_KNN_report.pdf
+│   └── HAR_KNN_presentation.pdf
+|
 ├── notebooks/
 │   ├── 01_data_exploration.ipynb
 │   ├── 02_data_preprocessing.ipynb
